@@ -17,9 +17,26 @@ for a one-line bug — and calls it "fixed". This skill turns that into a carefu
    code).
 5. Proposes the smallest patch per failure as a diff in `patches/`, with cause and risk.
 6. Waits for approval — it never applies anything on its own. Flaky means report only.
+7. Scores its own run 0-100 against a checklist (runner, rerun, judgment, patch quality,
+   no weakened tests) and names the band: Ready / Almost / Needs work / Not safe.
 
 Hard rules baked in: never delete, skip or weaken a test; never edit an assertion before
-proving the source is wrong; never apply without explicit approval.
+proving the source is wrong; never apply without explicit approval. Any weakened test sets
+the run score to 0.
+
+## Scoring your run
+
+| Check | Points |
+| --- | ---: |
+| Runner detected and suite run once | 10 |
+| Totals and every failure recorded | 15 |
+| Rerun-and-classify done | 15 |
+| Consistent failures judged (source bug vs wrong test) | 20 |
+| Minimal patches proposed (diff, rationale, risk) | 20 |
+| Nothing weakened, nothing applied unasked | 10 |
+| Verdict first and approval asked | 10 |
+
+Bands: 85-100 Ready, 70-84 Almost, 50-69 Needs work, under 50 Not safe.
 
 ## Install
 
@@ -27,34 +44,24 @@ proving the source is wrong; never apply without explicit approval.
 npx skills add WinSoftLabs30/test-fix-skill
 ```
 
-On ClawHub (OpenClaw): `openclaw skills install @winsoftlabs30/test-fix`, or
-`clawhub install @winsoftlabs30/test-fix` with the ClawHub CLI.
-
-Or copy `SKILL.md` into:
-
-- **OpenCode** — `.opencode/skills/test-fix/` in your project, or
-  `~/.config/opencode/skills/test-fix/` for every project
-- **Claude Code** — `.claude/skills/test-fix/`
-- **Other agents** — any that read the `SKILL.md` format (Cursor, Codex, Gemini CLI, ...)
-
-No build step, no dependencies. Any Node version works for this manual edition.
+Copy `SKILL.md` into your agent's skills folder (for example
+`.opencode/skills/test-fix/` or `.claude/skills/test-fix/`), or install it from the Agensi
+listing. No build step, no dependencies, any agent that reads `SKILL.md`.
 
 ## Use
 
 Ask your agent: **"fix the failing tests"**. The skill loads and follows the workflow.
 
-## Manual edition
+## Manual edition vs paid edition
 
-This repository is the workflow and the hard rules: it stays free, MIT-0, and nothing in
-it is crippled.
+This is the workflow, the hard rules and the self-score checklist: it stays free, MIT-0,
+and nothing in it is crippled.
 
-The paid edition is the same method plus two zero-dependency scripts that do the
-mechanical part — detect the runner, run once, print failures as JSON, rerun only the
-failing files and classify each as flaky or consistent:
-
-**https://www.agensi.io/skills/test-fix** — $9, one-time, 30-day money-back guarantee.
+The paid **Test Fix** edition by the same creator, WinSoftLabs, is the same method plus two
+zero-dependency helper scripts that do the mechanical part — detect the runner, run once,
+print failures as JSON, rerun only the failing files and classify each as flaky or
+consistent. Paid edition on Agensi: https://www.agensi.io/skills/test-fix-vitest-jest-playwright ($9, one-time).
 
 ## License
 
-MIT-0 — see [LICENSE](LICENSE). Use it, modify it, redistribute it, no attribution
-needed. (ClawHub requires MIT-0, so both free channels use one license.)
+MIT-0 — see `LICENSE`. Use it, modify it, redistribute it, no attribution needed.
