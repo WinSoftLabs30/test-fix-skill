@@ -60,7 +60,7 @@ and nothing in it is crippled.
 The paid **Test Fix** edition by the same creator, WinSoftLabs, is the same method plus two
 zero-dependency helper scripts that do the mechanical part — detect the runner, run once,
 print failures as JSON, rerun only the failing files and classify each as flaky or
-consistent. Paid edition on Agensi: https://www.agensi.io/skills/flaky-test-fixer-vitest-jest-playwright ($9, one-time).
+consistent. Paid edition on Agensi: https://www.agensi.io/r/WINSOFTLABS30?to=/skills/flaky-test-fixer-vitest-jest-playwright ($9, one-time).
 
 ## License
 
